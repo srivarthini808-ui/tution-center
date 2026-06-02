@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Tutorial | Best Coaching Center</title>
+    <!-- Google Fonts for Styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #003366; /* Royal Blue */
+            --secondary-color: #f1c40f; /* Golden Yellow */
+            --accent-color: #e74c3c; /* Alert/Action Red */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.8)), url('https://picsum.photos/seed/library/1920/1080');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--secondary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            background-color: #fff;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 4rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        /* --- Courses Section --- */
+        .courses {
+            padding: 4rem 20px;
+            background-color: #eef2f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .course-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-tag {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-btn {
+            color: var(--primary-color);
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .course-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* --- About / Special Focus Section --- */
+        .special-focus {
+            padding: 5rem 20px;
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .focus-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .focus-text {
+            flex: 1;
+        }
+
+        .focus-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .focus-text h2 span {
+            color: var(--secondary-color);
+        }
+
+        .focus-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .focus-list i {
+            color: var(--secondary-color);
+        }
+
+        .focus-image {
+            flex: 1;
+        }
+
+        .focus-image img {
+            width: 100%;
+            border-radius: 15px;
+            border: 5px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- Online/Offline Modes --- */
+        .modes {
+            padding: 4rem 20px;
+            text-align: center;
+        }
+
+        .mode-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .mode-box {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem;
+            border: 2px dashed var(--primary-color);
+            border-radius: 15px;
+            background: var(--white);
+        }
+
+        .mode-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            padding: 4rem 20px;
+            background-color: #f9f9f9;
+        }
+
+        .contact-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #d4ac0d;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #222;
+            color: var(--white);
+            padding: 3rem 20px 1rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none; /* Can add JS toggle menu if needed */
+            }
+            .focus-container {
+                flex-direction: column;
+            }
+            .contact-wrapper {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">G-<span>Tutorial</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#modes">Modes</a></li>
+                <li><a href="#contact" class="cta-btn">Join Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Success Starts With You <br> <span>G-Tutorial</span> Shows The Way</h1>
+            <p>Whether you failed 10th or 12th, or are an adult looking to complete your education, this is your opportunity. We teach you the right way.</p>
+            <a href="#contact" class="hero-btn">Free Registration</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="features">
+        <h2 class="section-title">Why G-Tutorial?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Personal Attention</h3>
+                <p>With a little effort, passing is guaranteed. Our faculties are excellent; we never judge anyone.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-infinity"></i>
+                <h3>No Age Limit</h3>
+                <p>There is no age limit for education. This is the place where you can fulfill your dreams. Don't worry, just come to class.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Experienced Staff</h3>
+                <p>Teachers with 10+ years of experience are available whenever you need to get the best results.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-clock"></i>
+                <h3>Flexible Timings</h3>
+                <p>Busy? No problem, no need to go to work. We conduct classes at flexible timings suitable for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Focus Section -->
+    <section class="special-focus">
+        <div class="focus-container">
+            <div class="focus-text">
+                <h2>A Second Chance for <br><span>Failed Students</span></h2>
+                <p style="margin-bottom: 1.5rem;">
+                    Don't blame students or elders in life. You only fail when you stop trying. At G-Tutorial, you will definitely pass.
+                </p>
+                <ul class="focus-list">
+                    <li><i class="fas fa-check-circle"></i> Special care for failed students.</li>
+                    <li><i class="fas fa-check-circle"></i> Easy explanations for slow learners.</li>
+                    <li><i class="fas fa-check-circle"></i> Focus on previous year question papers.</li>
+                    <li><i class="fas fa-check-circle"></i> We build your confidence.</li>
+                </ul>
+            </div>
+            <div class="focus-image">
+                <img src="https://picsum.photos/seed/study/600/400" alt="Happy Student">
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2 class="section-title" style="display:block; text-align:center;">What Courses Do We Offer?</h2>
+            <div class="course-grid">
+                
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <img src="https://picsum.photos/seed/school/400/300" alt="10th Class" class="course-img">
+                    <div class="course-content">
+                        <span class="course-tag">Schooling</span>
+                        <h3>10th Standard</h3>
+                        <p>State Board & CBSE. We teach Maths, Science, and Social easily. Our guarantee is scoring 500+ marks.</p>
+                        <a href="#contact" class="course-btn">Join Now</a>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <img src="https://picsum.photos/seed/college/400/300" alt="12th Class" class="course-img">
+                    <div class="course-content">
+                        <span class="course-tag">Higher Secondary</span>
+                        <h3>12th Standard</h3>
+                        <p>Get a good cut-off and enter college. We offer Physics, Chemistry, Biology, and Commerce - all subjects are covered.</p>
+                        <a href="#contact" class="course-btn">Join Now</a>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <img src="https://picsum.photos/seed/adult/400/300" alt="Arrears" class="course-img">
+                    <div class="course-content">
+                        <span class="course-tag">Special Batch</span>
+                        <h3>Arrear / Fail Clearance</h3>
+                        <p>You haven't lost in life, just in the exam. Clear your arrears and give a fresh start to your career.</p>
+                        <a href="#contact" class="course-btn">Join Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Online / Offline Mode Section -->
+    <section id="modes" class="modes">
+        <h2 class="section-title">How Do Classes Work?</h2>
+        <div class="mode-container">
+            <div class="mode-box">
+                <i class="fas fa-wifi" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                <h3>Online Class</h3>
+                <p>Study from the comfort of your home. Classes happen via Zoom or Google Meet. Recordings are also available.</p>
+            </div>
+            <div class="mode-box">
+                <i class="fas fa-school" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                <h3>Offline Class</h3>
+                <p>Do you want to study directly in a classroom? Come to our center and study in AC rooms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-wrapper">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Join G-Tutorial Today</h2>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" placeholder="Mobile Number" required>
+                </div>
+                <div class="form-group">
+                    <label>Which Course Do You Want?</label>
+                    <select>
+                        <option>10th Standard</option>
+                        <option>12th Standard</option>
+                        <option>Arrear Clearing</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Online or Offline?</label>
+                    <select>
+                        <option>Offline Class (Come to Center)</option>
+                        <option>Online Class (From Home)</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Enroll Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>G-Tutorial</h4>
+                <p>Education for Everyone. Only ambition required.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 187,Marudhamalai main rd,opp.SAKTHI MILH DIARY,Aishwarya Nagar,PN.Pudhur,Coimbatore,TamilNadu 641041</li>
+                    <li><i class="fas fa-phone"></i> +91 63745 23601</li>
+                    <li><i class="fas fa-envelope"></i> contact@gtutorial.com</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 G-Tutorial. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
